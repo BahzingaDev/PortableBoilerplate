@@ -1,0 +1,12 @@
+/* Rating, voting, and lightweight reaction controls. */
+.engagement-demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
+.engagement-demo-grid > div { padding: 1rem; border: 1px solid var(--colour-border); border-radius: var(--density-radius); background: var(--colour-surface); }
+.engagement-demo-grid h3 { margin: 0 0 0.75rem; font-size: 0.85rem; }
+.rating-control, .reaction-bar, .voting-control { display: flex; align-items: center; gap: 0.3rem; }
+.rating-control button { min-height: auto; padding: 0; border: 0; background: transparent; color: var(--colour-border); font-size: 1.65rem; cursor: pointer; }
+.rating-control button.is-filled { color: #f5b82e; }.rating-control output { margin-left: 0.45rem; color: var(--colour-text-muted); font-size: 0.75rem; }
+.voting-control { display: inline-flex; padding: 0.2rem; border: 1px solid var(--colour-border); border-radius: 999px; }
+.voting-control button { display: grid; width: 2rem; min-height: 2rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--colour-text-muted); cursor: pointer; place-items: center; }
+.voting-control button.is-active { background: var(--colour-primary); color: var(--colour-primary-contrast); }.voting-control output { min-width: 2rem; font-weight: 750; text-align: center; }
+.reaction-bar { flex-wrap: wrap; }.reaction-bar button { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2rem; padding: 0.25rem 0.55rem; border: 1px solid var(--colour-border); border-radius: 999px; background: var(--colour-surface-raised); color: var(--colour-text); cursor: pointer; }
+.reaction-bar button.is-active { border-color: var(--colour-primary); background: color-mix(in srgb, var(--colour-primary) 15%, var(--colour-surface)); }

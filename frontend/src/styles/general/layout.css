@@ -1,0 +1,103 @@
+/* ---------------------------------
+            LAYOUT PRIMITIVES
+--------------------------------- */
+
+.layout-container {
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+}
+
+.layout-container-narrow {
+  width: min(100% - 2rem, 48rem);
+  margin-inline: auto;
+}
+
+/* Vertical rhythm; direct children receive the configured gap. */
+.layout-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--density-gap));
+}
+
+.layout-stack-tight {
+  --stack-gap: 0.375rem;
+}
+
+.layout-stack-loose {
+  --stack-gap: calc(var(--density-gap) * 2);
+}
+
+/* Wrapping horizontal group for actions, tags, and metadata. */
+.layout-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--density-gap));
+}
+
+.layout-cluster-between {
+  justify-content: space-between;
+}
+
+/* Responsive cards without breakpoint-specific column classes. */
+.layout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--grid-gap, var(--density-space));
+}
+
+/* Main content and sidebar collapse naturally when space runs out. */
+.layout-sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem);
+  gap: calc(var(--density-space) * 1.5);
+  align-items: start;
+}
+
+.layout-centre {
+  display: grid;
+  min-height: var(--centre-min-height, 20rem);
+  place-items: center;
+}
+
+.layout-scroll-x {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+/* Accessible hiding keeps content available to assistive technology. */
+.a11y-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.a11y-skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 9999;
+  padding: 0.75rem 1rem;
+  border-radius: var(--density-radius);
+  background: var(--colour-surface);
+  color: var(--colour-text);
+  box-shadow: var(--surface-shadow);
+  transform: translateY(-160%);
+}
+
+.a11y-skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (max-width: 48rem) {
+  .layout-sidebar {
+    grid-template-columns: 1fr;
+  }
+}

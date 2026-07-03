@@ -1,0 +1,175 @@
+/* ---------------------------------
+        FLOATING TOAST MESSAGES
+--------------------------------- */
+
+@property --toast-progress {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 360deg;
+}
+
+.toast-viewport {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  z-index: 1600;
+  display: grid;
+  width: min(24rem, calc(100vw - 2rem));
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.toast-notification {
+  --toast-accent: var(--colour-info);
+  --toast-duration: 5000ms;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.9rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--toast-accent) 35%, var(--colour-border));
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--colour-surface) 96%, transparent);
+  box-shadow: 0 16px 38px rgb(2 6 23 / 28%);
+  color: var(--colour-text);
+  pointer-events: auto;
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  animation: toast-enter 220ms ease-out both;
+}
+
+.toast-success { --toast-accent: var(--colour-success); }
+.toast-warning { --toast-accent: var(--colour-warning); }
+.toast-danger { --toast-accent: var(--colour-danger); }
+.toast-info { --toast-accent: var(--colour-info); }
+
+.toast-notification.is-closing {
+  animation: toast-exit 220ms ease-in forwards;
+  pointer-events: none;
+}
+
+.toast-icon {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--toast-accent) 16%, var(--colour-surface));
+  color: var(--toast-accent);
+  font-weight: 800;
+  place-items: center;
+}
+
+.toast-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.toast-content {
+  min-width: 0;
+  padding-top: 0.1rem;
+}
+
+.toast-title {
+  margin: 0;
+  color: var(--colour-text);
+  font-size: 0.925rem;
+  font-weight: 730;
+  line-height: 1.3;
+}
+
+.toast-message {
+  margin-top: 0.25rem;
+  color: var(--colour-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.toast-close {
+  display: grid;
+  width: 1.8rem;
+  min-width: 1.8rem;
+  min-height: 1.8rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--colour-text-muted);
+  cursor: pointer;
+  place-items: center;
+}
+
+.toast-close:hover {
+  background: var(--colour-surface-raised);
+  color: var(--colour-text);
+}
+
+.toast-close:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--toast-accent) 35%, transparent);
+  outline-offset: 1px;
+}
+
+.toast-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* The masked conic ring shrinks around the perimeter as time runs out. */
+.toast-countdown-outline {
+  position: absolute;
+  inset: -1px;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from -90deg,
+    var(--toast-accent) var(--toast-progress),
+    transparent var(--toast-progress)
+  );
+  content: '';
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: toast-outline-countdown var(--toast-duration) linear forwards;
+}
+
+@keyframes toast-outline-countdown {
+  to { --toast-progress: 0deg; }
+}
+
+@keyframes toast-enter {
+  from { opacity: 0; transform: translate3d(1rem, -0.4rem, 0) scale(0.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes toast-exit {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to { opacity: 0; transform: translateX(1rem) scale(0.98); }
+}
+
+@media (max-width: 40rem) {
+  .toast-viewport {
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-notification,
+  .toast-notification.is-closing {
+    animation-duration: 100ms;
+    transform: none;
+  }
+
+  .toast-countdown-outline {
+    animation-timing-function: steps(10, end);
+  }
+}

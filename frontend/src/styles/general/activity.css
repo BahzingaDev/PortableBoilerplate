@@ -1,0 +1,44 @@
+/* ---------------------------------
+             ACTIVITY FEED
+--------------------------------- */
+
+.activity-feed-wrapper { display: grid; gap: 0.75rem; }
+.activity-feed { margin: 0; padding: 0; list-style: none; }
+.activity-item { --activity-colour: var(--colour-text-muted); position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.75rem; padding-bottom: 1.25rem; }
+.activity-item:not(:last-child)::before { position: absolute; top: 2.25rem; bottom: 0; left: 1.1rem; width: 2px; background: var(--colour-border); content: ''; }
+.activity-primary { --activity-colour: var(--colour-primary); }
+.activity-success { --activity-colour: var(--colour-success); }
+.activity-warning { --activity-colour: var(--colour-warning); }
+.activity-danger { --activity-colour: var(--colour-danger); }
+.activity-marker { position: relative; z-index: 1; display: grid; width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--activity-colour) 38%, var(--colour-border)); border-radius: 50%; background: var(--colour-surface); color: var(--activity-colour); place-items: center; }
+.activity-marker > span { display: grid; width: 1rem; height: 1rem; place-items: center; }
+.activity-marker .avatar { width: 100%; height: 100%; }
+.activity-body { display: grid; gap: 0.45rem; min-width: 0; padding: 0.65rem 0.75rem; border: 1px solid var(--colour-border); border-radius: 0.65rem; background: var(--colour-surface); color: var(--colour-text); text-decoration: none; }
+a.activity-body:hover { border-color: var(--activity-colour); background: var(--colour-surface-raised); }
+.activity-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; font-size: 0.8rem; line-height: 1.45; }
+.activity-heading time { flex: 0 0 auto; color: var(--colour-text-muted); font-size: 0.68rem; white-space: nowrap; }
+.activity-content { color: var(--colour-text-muted); font-size: 0.78rem; }
+.activity-content > :last-child { margin-bottom: 0; }
+.activity-content blockquote { margin: 0; padding-left: 0.7rem; border-left: 2px solid var(--activity-colour); }
+.activity-metadata { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.activity-load-more { justify-self: center; }
+.activity-feed-empty { padding: 1.5rem; color: var(--colour-text-muted); text-align: center; }
+.activity-composer { display: grid; gap: 0.65rem; padding: 0.8rem; border: 1px solid var(--colour-border); border-radius: 0.8rem; background: var(--colour-surface-raised); }
+.activity-composer-field { display: grid; gap: 0.3rem; color: var(--colour-text-muted); font-size: 0.78rem; font-weight: 650; }
+.activity-composer textarea, .activity-composer input { width: 100%; padding: 0.65rem; border: 1px solid var(--colour-border); border-radius: 0.45rem; background: var(--colour-surface); color: var(--colour-text); font: inherit; }
+.activity-composer textarea { min-height: 5rem; resize: vertical; }
+.activity-composer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+.activity-composer-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.activity-composer-hint { margin: 0; color: var(--colour-text-muted); font-size: 0.72rem; }
+.activity-composer-mentions { position: relative; top: auto; left: auto; }
+.activity-post-card { display: grid; gap: 0.6rem; }
+.activity-post-text { margin: 0; color: var(--colour-text); font-size: 0.82rem; white-space: pre-wrap; }
+.activity-post-location, .activity-post-mentions { margin: 0; color: var(--colour-text-muted); font-size: 0.74rem; }
+.activity-post-media { display: grid; gap: 0.4rem; }
+.activity-post-media img { width: 100%; border-radius: 0.45rem; object-fit: cover; max-height: 14rem; }
+
+@media (max-width: 36rem) {
+  .activity-heading { flex-direction: column; gap: 0.25rem; }
+  .activity-composer-grid { grid-template-columns: 1fr; }
+  .activity-composer-actions { flex-direction: column; align-items: flex-start; }
+}

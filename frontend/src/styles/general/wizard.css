@@ -1,0 +1,40 @@
+/* ---------------------------------
+          STEPPERS AND WIZARDS
+--------------------------------- */
+
+.stepper-list { display: flex; margin: 0; padding: 0; list-style: none; }
+.stepper-item { position: relative; min-width: 0; flex: 1; }
+.stepper-item:not(:last-child)::after { position: absolute; top: 1.15rem; right: 0; left: calc(50% + 1.5rem); height: 2px; background: var(--colour-border); content: ''; }
+.stepper-item.is-complete:not(:last-child)::after { background: var(--colour-success); }
+.stepper-control { position: relative; z-index: 1; display: flex; width: 100%; align-items: flex-start; gap: 0.55rem; padding: 0.25rem 0.5rem; border: 0; background: transparent; color: var(--colour-text-muted); font: inherit; text-align: left; }
+button.stepper-control { cursor: pointer; }
+button.stepper-control:hover { color: var(--colour-primary); }
+.stepper-marker { display: grid; width: 2rem; height: 2rem; flex: 0 0 auto; border: 2px solid var(--colour-border); border-radius: 50%; background: var(--colour-surface); color: var(--colour-text-muted); font-size: 0.75rem; font-weight: 750; place-items: center; }
+.stepper-item.is-current .stepper-marker { border-color: var(--colour-primary); color: var(--colour-primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--colour-primary) 12%, transparent); }
+.stepper-item.is-complete .stepper-marker { border-color: var(--colour-success); background: var(--colour-success); color: #fff; }
+.stepper-copy { display: grid; gap: 0.12rem; min-width: 0; padding-top: 0.15rem; }
+.stepper-label { color: var(--colour-text); font-size: 0.84rem; font-weight: 680; }
+.stepper-description,
+.stepper-optional { color: var(--colour-text-muted); font-size: 0.7rem; }
+
+.stepper-vertical .stepper-list { flex-direction: column; }
+.stepper-vertical .stepper-item { flex: none; padding-bottom: 1rem; }
+.stepper-vertical .stepper-item:not(:last-child)::after { top: 2.2rem; bottom: 0; left: 1.48rem; width: 2px; height: auto; }
+
+.wizard { display: grid; gap: 1rem; }
+.wizard-panel { overflow: hidden; border: 1px solid var(--colour-border); border-radius: 0.85rem; background: var(--colour-surface); }
+.wizard-header { padding: 1rem 1.25rem 0.8rem; border-bottom: 1px solid var(--colour-border); background: var(--colour-surface-raised); }
+.wizard-header span { color: var(--colour-text-muted); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+.wizard-header h2 { margin: 0.2rem 0 0; font-size: 1.1rem; }
+.wizard-content { min-height: 6rem; padding: 1.25rem; color: var(--colour-text-muted); }
+.wizard-content > :last-child { margin-bottom: 0; }
+.wizard-actions { padding: 0.8rem 1rem; border-top: 1px solid var(--colour-border); }
+.wizard-vertical { grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); }
+
+@media (max-width: 48rem) {
+  .stepper-description { display: none; }
+  .stepper-control { align-items: center; flex-direction: column; text-align: center; }
+  .stepper-item:not(:last-child)::after { top: 1.2rem; left: calc(50% + 1rem); }
+  .stepper-label { font-size: 0.75rem; }
+  .wizard-vertical { grid-template-columns: 1fr; }
+}

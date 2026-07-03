@@ -1,0 +1,81 @@
+/* ---------------------------------
+          SURFACES AND CARDS
+--------------------------------- */
+
+.surface {
+  padding: var(--density-space);
+  border: 1px solid var(--colour-border);
+  border-radius: calc(var(--density-radius) * 1.25);
+  background: var(--colour-surface);
+  color: var(--colour-text);
+}
+
+.surface-raised {
+  background: var(--colour-surface-raised);
+  box-shadow: var(--surface-shadow);
+}
+
+.surface-inset {
+  background: var(--colour-surface-raised);
+  box-shadow: inset 0 1px 3px rgb(15 23 42 / 10%);
+}
+
+.surface-interactive {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.surface-interactive:hover {
+  border-color: var(--colour-primary);
+  box-shadow: var(--surface-shadow);
+  transform: translateY(-2px);
+}
+
+.surface-interactive:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--colour-focus) 38%, transparent);
+  outline-offset: 3px;
+}
+
+/* Translucent panel for use over images and gradients. */
+.surface-glass {
+  border-color: rgb(255 255 255 / 26%);
+  background: rgb(255 255 255 / 14%);
+  box-shadow: 0 12px 30px rgb(15 23 42 / 16%);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+.surface-header,
+.surface-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--density-gap);
+}
+
+.surface-header {
+  margin-bottom: var(--density-space);
+}
+
+.surface-footer {
+  margin-top: var(--density-space);
+  padding-top: var(--density-space);
+  border-top: 1px solid var(--colour-border);
+}
+
+.surface-divider {
+  height: 1px;
+  margin-block: var(--density-space);
+  border: 0;
+  background: var(--colour-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-interactive {
+    transition: none;
+  }
+}

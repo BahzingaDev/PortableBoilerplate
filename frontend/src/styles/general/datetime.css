@@ -1,0 +1,27 @@
+/* ---------------------------------
+         DATE / TIME PICKERS
+--------------------------------- */
+
+.datetime-field { display: grid; gap: 0.4rem; min-width: 0; }
+.datetime-control { position: relative; display: flex; align-items: center; }
+.datetime-control input { width: 100%; min-height: var(--density-control-height); padding: var(--density-control-padding-block) 4.5rem var(--density-control-padding-block) var(--density-control-padding-inline); border: 1px solid var(--colour-border); border-radius: var(--density-radius); background: var(--colour-surface); color: var(--colour-text); color-scheme: inherit; }
+.datetime-control input:focus { border-color: var(--colour-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--colour-focus) 25%, transparent); outline: none; }
+.datetime-control input::-webkit-calendar-picker-indicator { opacity: 0; }
+.datetime-clear,
+.datetime-picker-button { position: absolute; display: grid; width: 2rem; min-width: 2rem; min-height: 2rem; padding: 0; border: 0; border-radius: 0.4rem; background: transparent; color: var(--colour-text-muted); cursor: pointer; place-items: center; }
+.datetime-clear { right: 2.35rem; font-size: 1.1rem; }
+.datetime-picker-button { right: 0.35rem; }
+.datetime-picker-button svg { width: 1.1rem; height: 1.1rem; }
+.datetime-clear:hover,
+.datetime-picker-button:hover { background: var(--colour-surface-raised); color: var(--colour-primary); }
+.datetime-actions { display: flex; min-height: 1rem; justify-content: space-between; gap: 0.5rem; }
+.datetime-actions > button { padding: 0; border: 0; background: transparent; color: var(--colour-primary); font: inherit; font-size: 0.72rem; cursor: pointer; }
+.datetime-demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.date-range-field { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 0.75rem; margin: 0; padding: 1rem; border: 1px solid var(--colour-border); border-radius: 0.75rem; }
+.date-range-field legend { padding-inline: 0.4rem; color: var(--colour-text); font-size: 0.86rem; font-weight: 680; }
+.date-range-separator { padding-bottom: 1.9rem; color: var(--colour-text-muted); }
+
+@media (max-width: 36rem) {
+  .date-range-field { grid-template-columns: 1fr; }
+  .date-range-separator { display: none; }
+}

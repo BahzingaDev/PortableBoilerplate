@@ -1,0 +1,536 @@
+/* ---------------------------------
+            BUTTON FOUNDATION
+--------------------------------- */
+
+/* Use .button with one of the type classes below. */
+.button {
+  --button-background: #ffffff;
+  --button-border: #cbd5e1;
+  --button-colour: #163e64;
+  --button-shadow: 0 1px 2px rgb(15 23 42 / 8%);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--button-border);
+  border-radius: 0.625rem;
+  background: var(--button-background);
+  box-shadow: var(--button-shadow);
+  color: var(--button-colour);
+  font: inherit;
+  font-weight: 650;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:focus-visible {
+  outline: 3px solid rgb(78 149 217 / 38%);
+  outline-offset: 3px;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+  transform: none;
+}
+
+.button svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+/* Shared size modifiers can be composed with every button type. */
+.button-small {
+  min-height: 2.25rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.button-large {
+  min-height: 3.25rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 0.8rem;
+  font-size: 1.0625rem;
+}
+
+.button-full-width {
+  width: 100%;
+}
+
+/* Groups adjacent actions while retaining a single visible control shape. */
+.button-group {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.button-group > .button {
+  border-radius: 0;
+}
+
+.button-group > .button:not(:first-child) {
+  margin-left: -1px;
+}
+
+.button-group > .button:first-child {
+  border-radius: var(--density-radius, 0.625rem) 0 0 var(--density-radius, 0.625rem);
+}
+
+.button-group > .button:last-child {
+  border-radius: 0 var(--density-radius, 0.625rem) var(--density-radius, 0.625rem) 0;
+}
+
+/* ---------------------------------
+             1. NAVIGATION
+--------------------------------- */
+
+/* Quiet navigation control for menus, tabs, and page links. */
+.button-navigation {
+  --button-background: transparent;
+  --button-border: transparent;
+  --button-colour: #475569;
+  --button-shadow: none;
+
+  position: relative;
+  border-radius: 0.5rem;
+}
+
+.button-navigation:hover {
+  --button-background: #eff6ff;
+  --button-colour: #163e64;
+}
+
+/* Marks the active destination with colour and an underline. */
+.button-navigation[aria-current='page'],
+.button-navigation.is-active {
+  --button-colour: #163e64;
+  --button-shadow: inset 0 -2px #4e95d9;
+}
+
+/* Pill navigation gives the active destination a filled treatment. */
+.button-navigation-pill {
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+}
+
+.button-navigation-pill[aria-current='page'],
+.button-navigation-pill.is-active {
+  --button-background: #163e64;
+  --button-colour: #ffffff;
+  --button-shadow: none;
+}
+
+/* ---------------------------------
+                2. ICON
+--------------------------------- */
+
+/* Square icon-only control; provide an accessible aria-label in markup. */
+.button-icon {
+  --button-background: #ffffff;
+  --button-border: #dbe4ee;
+  --button-colour: #163e64;
+
+  width: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.button-icon:hover {
+  --button-background: #eaf3fb;
+  --button-border: #a6caec;
+  --button-shadow: 0 5px 14px rgb(22 62 100 / 16%);
+}
+
+/* Compact square alternative for toolbars. */
+.button-icon.button-icon-square {
+  border-radius: 0.625rem;
+}
+
+/* Soft icon control for lower-emphasis actions inside cards and toolbars. */
+.button-icon-soft {
+  --button-background: #eaf3fb;
+  --button-border: transparent;
+  --button-colour: #245b8c;
+  --button-shadow: none;
+}
+
+.button-icon-soft:hover {
+  --button-background: #d8eafb;
+  --button-colour: #163e64;
+}
+
+/* ---------------------------------
+          3. CALL TO ACTION
+--------------------------------- */
+
+/* High-emphasis action for the primary conversion on a page. */
+.button-call-to-action {
+  --button-background: linear-gradient(135deg, #163e64 0%, #4e95d9 62%, #76afe4 100%);
+  --button-border: transparent;
+  --button-colour: #ffffff;
+  --button-shadow: 0 8px 20px rgb(22 62 100 / 24%);
+
+  min-height: 3rem;
+  padding-inline: 1.4rem;
+  border-radius: 0.75rem;
+  letter-spacing: 0.01em;
+}
+
+.button-call-to-action:hover {
+  --button-shadow: 0 12px 28px rgb(22 62 100 / 32%);
+
+  filter: saturate(1.08) brightness(1.05);
+}
+
+/* Outline call to action for a secondary conversion beside the primary CTA. */
+.button-call-to-action-outline {
+  --button-background: transparent;
+  --button-border: #4e95d9;
+  --button-colour: #245b8c;
+  --button-shadow: none;
+
+  min-height: 3rem;
+  padding-inline: 1.4rem;
+  border-width: 2px;
+  border-radius: 0.75rem;
+}
+
+.button-call-to-action-outline:hover {
+  --button-background: #eaf3fb;
+  --button-border: #163e64;
+  --button-colour: #163e64;
+}
+
+/* ---------------------------------
+              4. FLOATING
+--------------------------------- */
+
+/* Fixed floating action button anchored to the viewport. */
+.button-floating {
+  --button-background: #163e64;
+  --button-border: transparent;
+  --button-colour: #ffffff;
+  --button-shadow:
+    0 12px 24px rgb(15 23 42 / 24%),
+    0 4px 8px rgb(15 23 42 / 14%);
+
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 1000;
+  width: 3.5rem;
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.button-floating:hover {
+  --button-background: #245b8c;
+  --button-shadow:
+    0 16px 32px rgb(15 23 42 / 28%),
+    0 6px 12px rgb(15 23 42 / 16%);
+
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* Extended floating action button supports both an icon and a short label. */
+.button-floating-extended {
+  width: auto;
+  min-width: 0;
+  padding-inline: 1.25rem;
+  border-radius: 999px;
+}
+
+/* ---------------------------------
+              5. ANIMATED
+--------------------------------- */
+
+/* Shimmer action; animation begins on hover or keyboard focus. */
+.button-animated {
+  --button-background: #17153b;
+  --button-border: #433d8b;
+  --button-colour: #ffffff;
+  --button-shadow: 0 8px 18px rgb(23 21 59 / 24%);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.button-animated::before {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgb(255 255 255 / 32%) 48%,
+    transparent 61%
+  );
+  content: '';
+  transform: translateX(-70%) rotate(8deg);
+}
+
+.button-animated:hover::before,
+.button-animated:focus-visible::before {
+  animation: button-shimmer 700ms ease-out;
+}
+
+@keyframes button-shimmer {
+  to {
+    transform: translateX(70%) rotate(8deg);
+  }
+}
+
+/* Register the gradient angle so supporting browsers can interpolate it. */
+@property --button-gradient-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Transparent pill with a gradient ring that rotates while hovered. */
+.button-animated-gradient-border {
+  --button-background: transparent;
+  --button-border: transparent;
+  --button-colour: #163e64;
+  --button-shadow: none;
+  --button-gradient-angle: 0deg;
+
+  isolation: isolate;
+  border-color: transparent;
+  border-radius: 999px;
+}
+
+.button-animated-gradient-border::before {
+  position: absolute;
+  inset: -1px;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--button-gradient-angle),
+    #163e64,
+    #4e95d9,
+    #a6caec,
+    #8b5cf6,
+    #163e64
+  );
+  content: '';
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.button-animated-gradient-border:hover::before,
+.button-animated-gradient-border:focus-visible::before {
+  animation: button-gradient-border-spin 1.2s linear infinite;
+}
+
+@keyframes button-gradient-border-spin {
+  to {
+    --button-gradient-angle: 360deg;
+  }
+}
+
+/* Composable modifier that draws an underline beneath the button label. */
+.button-underline::after {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.35rem;
+  left: 0.8rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  content: '';
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 220ms ease;
+}
+
+.button-underline:hover::after,
+.button-underline:focus-visible::after,
+.button-underline.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ---------------------------------
+               6. WIZARD
+--------------------------------- */
+
+/* Directional controls intended for multi-step forms and setup flows. */
+.button-wizard {
+  --button-background: #ffffff;
+  --button-border: #a6caec;
+  --button-colour: #163e64;
+
+  min-width: 7.5rem;
+}
+
+.button-wizard:hover {
+  --button-background: #eff6ff;
+  --button-border: #4e95d9;
+}
+
+/* Use for the advancing action in a wizard footer. */
+.button-wizard-next {
+  --button-background: #163e64;
+  --button-border: #163e64;
+  --button-colour: #ffffff;
+}
+
+.button-wizard-next:hover {
+  --button-background: #245b8c;
+  --button-border: #245b8c;
+}
+
+/* Use for the lower-emphasis back action. */
+.button-wizard-previous {
+  --button-background: transparent;
+  --button-border: transparent;
+  --button-colour: #475569;
+  --button-shadow: none;
+}
+
+/* Optional skip action stays visually quiet without hiding the choice. */
+.button-wizard-skip {
+  --button-background: transparent;
+  --button-border: transparent;
+  --button-colour: #64748b;
+  --button-shadow: none;
+
+  min-width: auto;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.button-wizard-skip:hover {
+  --button-colour: #163e64;
+}
+
+/* Optional container keeps wizard actions aligned and responsive. */
+.button-wizard-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* ---------------------------------
+            7. USER ACTIONS
+--------------------------------- */
+
+/* Neutral account action for profile, settings, save, and similar tasks. */
+.button-user-action {
+  --button-background: #f8fafc;
+  --button-border: #dbe4ee;
+  --button-colour: #334155;
+  --button-shadow: none;
+
+  justify-content: flex-start;
+}
+
+.button-user-action:hover {
+  --button-background: #edf4fa;
+  --button-border: #a6caec;
+  --button-colour: #163e64;
+}
+
+/* Destructive modifier for delete, remove, revoke, and sign-out actions. */
+.button-user-action-danger {
+  --button-background: #fff7f7;
+  --button-border: #fecaca;
+  --button-colour: #b42318;
+}
+
+.button-user-action-danger:hover {
+  --button-background: #fee2e2;
+  --button-border: #fca5a5;
+  --button-colour: #991b1b;
+}
+
+/* Positive user action for save, approve, restore, and confirm controls. */
+.button-user-action-confirm {
+  --button-background: #f0fdf4;
+  --button-border: #bbf7d0;
+  --button-colour: #166534;
+}
+
+.button-user-action-confirm:hover {
+  --button-background: #dcfce7;
+  --button-border: #86efac;
+  --button-colour: #14532d;
+}
+
+/* Keep motion comfortable for people who request reduced animation. */
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button-animated::before {
+    animation: none;
+    display: none;
+  }
+
+  .button-animated-gradient-border:hover::before,
+  .button-animated-gradient-border:focus-visible::before {
+    animation: none;
+    --button-gradient-angle: 180deg;
+  }
+
+  .button-underline::after {
+    transition: none;
+  }
+}
+
+/* Stack wizard actions when horizontal space is limited. */
+@media (max-width: 30rem) {
+  .button-wizard-group {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .button-wizard-group .button {
+    width: 100%;
+  }
+}

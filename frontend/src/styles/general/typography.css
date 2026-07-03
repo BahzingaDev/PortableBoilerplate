@@ -1,0 +1,100 @@
+/* ---------------------------------
+              TYPOGRAPHY
+--------------------------------- */
+
+/* Fluid display headings scale gently between mobile and desktop. */
+.type-display {
+  max-width: 18ch;
+  margin-bottom: 0.4em;
+  font-size: clamp(2.25rem, 5vw, 4.75rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.type-heading {
+  margin-bottom: 0.5em;
+  color: var(--colour-text);
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  font-weight: 720;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.type-subheading {
+  margin-bottom: 0.5em;
+  color: var(--colour-text);
+  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  font-weight: 680;
+  line-height: 1.25;
+}
+
+.type-lead {
+  max-width: 65ch;
+  color: var(--colour-text-muted);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.type-eyebrow {
+  margin-bottom: 0.6rem;
+  color: var(--colour-primary);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* Prose constrains long-form content to a comfortable reading measure. */
+.type-prose {
+  max-width: 70ch;
+  color: var(--colour-text);
+}
+
+.type-prose :where(p, ul, ol, blockquote) {
+  margin-bottom: 1.25em;
+}
+
+.type-prose :where(h2, h3, h4) {
+  margin-top: 1.8em;
+  margin-bottom: 0.65em;
+  line-height: 1.2;
+}
+
+.type-prose a {
+  font-weight: 600;
+  text-underline-offset: 0.18em;
+}
+
+.type-code {
+  padding: 0.12em 0.38em;
+  border: 1px solid var(--colour-border);
+  border-radius: 0.35em;
+  background: var(--colour-surface-raised);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.type-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.type-clamp-2,
+.type-clamp-3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+.type-clamp-2 {
+  -webkit-line-clamp: 2;
+}
+
+.type-clamp-3 {
+  -webkit-line-clamp: 3;
+}

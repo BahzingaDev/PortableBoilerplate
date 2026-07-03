@@ -1,0 +1,297 @@
+/* ---------------------------------
+          GLOBAL MODE DEFAULTS
+--------------------------------- */
+
+/*
+ * Set modes on the root element, for example:
+ * <html data-theme="dark" data-density="compact" data-text-size="large">
+ */
+:root {
+  color-scheme: dark;
+
+  /* Light mode is the default theme. */
+  --colour-page: #ffffff;
+  --colour-page-alt: #f8f9ff;
+  --colour-surface: #ffffff;
+  --colour-surface-raised: #f8fafc;
+  --colour-text: #1f2937;
+  --colour-text-muted: #64748b;
+  --colour-border: #dbe4ee;
+  --colour-primary: #245b8c;
+  --colour-primary-contrast: #ffffff;
+  --colour-link: #165d9c;
+  --colour-focus: #4e95d9;
+  --colour-success: #18794e;
+  --colour-warning: #9a6700;
+  --colour-danger: #b42318;
+  --colour-info: #176b87;
+  --page-background: linear-gradient(180deg, var(--colour-page-alt) 0%, var(--colour-page) 100%);
+  --surface-shadow: 0 8px 24px rgb(15 23 42 / 10%);
+
+  /* Comfortable display is the default density. */
+  --density-space: 1rem;
+  --density-gap: 0.75rem;
+  --density-control-height: 2.75rem;
+  --density-control-padding-block: 0.625rem;
+  --density-control-padding-inline: 1rem;
+  --density-radius: 0.625rem;
+  --density-line-height: 1.5;
+
+  /* Medium is the default text size. */
+  font-size: 100%;
+}
+
+/* ---------------------------------
+              LIGHT MODE
+--------------------------------- */
+
+/* Explicit light mode uses the same palette as the root defaults. */
+[data-theme='light'] {
+  color-scheme: light;
+  --colour-page: #ffffff;
+  --colour-page-alt: #f8f9ff;
+  --colour-surface: #ffffff;
+  --colour-surface-raised: #f8fafc;
+  --colour-text: #1f2937;
+  --colour-text-muted: #64748b;
+  --colour-border: #dbe4ee;
+  --colour-primary: #245b8c;
+  --colour-primary-contrast: #ffffff;
+  --colour-link: #165d9c;
+  --colour-focus: #4e95d9;
+  --colour-success: #18794e;
+  --colour-warning: #9a6700;
+  --colour-danger: #b42318;
+  --colour-info: #176b87;
+  --page-background: linear-gradient(180deg, var(--colour-page-alt) 0%, var(--colour-page) 100%);
+  --surface-shadow: 0 8px 24px rgb(15 23 42 / 10%);
+}
+
+/* ---------------------------------
+               DARK MODE
+--------------------------------- */
+
+/* Dark mode changes surfaces and foregrounds while preserving semantic roles. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --colour-page: #0b1120;
+  --colour-page-alt: #111c31;
+  --colour-surface: #151f32;
+  --colour-surface-raised: #1c2940;
+  --colour-text: #e5edf7;
+  --colour-text-muted: #a8b5c7;
+  --colour-border: #35445c;
+  --colour-primary: #76afe4;
+  --colour-primary-contrast: #07111e;
+  --colour-link: #8fc7f5;
+  --colour-focus: #79b8f2;
+  --colour-success: #67d49b;
+  --colour-warning: #f5c451;
+  --colour-danger: #ff8b82;
+  --colour-info: #70d1df;
+  --page-background: linear-gradient(180deg, var(--colour-page-alt) 0%, var(--colour-page) 100%);
+  --surface-shadow: 0 12px 30px rgb(0 0 0 / 34%);
+}
+
+/* ---------------------------------
+           DISPLAY DENSITY
+--------------------------------- */
+
+/* Compact display reduces spacing and control height for data-heavy layouts. */
+[data-density='compact'] {
+  --density-space: 0.625rem;
+  --density-gap: 0.5rem;
+  --density-control-height: 2.25rem;
+  --density-control-padding-block: 0.4rem;
+  --density-control-padding-inline: 0.75rem;
+  --density-radius: 0.45rem;
+  --density-line-height: 1.35;
+}
+
+/* Comfortable display favours larger targets and more breathing room. */
+[data-density='comfortable'] {
+  --density-space: 1rem;
+  --density-gap: 0.75rem;
+  --density-control-height: 2.75rem;
+  --density-control-padding-block: 0.625rem;
+  --density-control-padding-inline: 1rem;
+  --density-radius: 0.625rem;
+  --density-line-height: 1.5;
+}
+
+/* Form controls inherit the selected density without forcing component widths. */
+:where(button, input, select, textarea) {
+  min-height: var(--density-control-height);
+}
+
+/* ---------------------------------
+              TEXT SIZES
+--------------------------------- */
+
+/* Medium text - 16px with the usual browser default. */
+[data-text-size='medium'] {
+  font-size: 100%;
+}
+
+/* Smaller text - 14px when the browser default is 16px. */
+[data-text-size='small'] {
+  font-size: 87.5%;
+}
+
+/* Larger text - 18px when the browser default is 16px. */
+[data-text-size='large'] {
+  font-size: 112.5%;
+}
+
+/* Extra-large text - 20px when the browser default is 16px. */
+[data-text-size='xl'] {
+  font-size: 125%;
+}
+
+/* ---------------------------------
+         COLOUR-VISION MODES
+--------------------------------- */
+
+/*
+ * These modes replace semantic colours instead of applying visual filters.
+ * Interfaces should still use text, icons, or patterns in addition to colour.
+ */
+
+/* Protanopia - separates meaning primarily with blue, cyan, and amber. */
+[data-colour-vision='protanopia'] {
+  --colour-primary: #0072b2;
+  --colour-link: #005a91;
+  --colour-focus: #56b4e9;
+  --colour-success: #0072b2;
+  --colour-warning: #e69f00;
+  --colour-danger: #d55e00;
+  --colour-info: #56b4e9;
+}
+
+/* Deuteranopia - uses blue, blue-green, orange, and purple separation. */
+[data-colour-vision='deuteranopia'] {
+  --colour-primary: #0072b2;
+  --colour-link: #005a91;
+  --colour-focus: #56b4e9;
+  --colour-success: #009e73;
+  --colour-warning: #e69f00;
+  --colour-danger: #cc79a7;
+  --colour-info: #56b4e9;
+}
+
+/* Tritanopia - avoids relying on blue versus yellow for semantic contrast. */
+[data-colour-vision='tritanopia'] {
+  --colour-primary: #7a3e9d;
+  --colour-link: #6b2d8f;
+  --colour-focus: #cc79a7;
+  --colour-success: #14866d;
+  --colour-warning: #d55e00;
+  --colour-danger: #b21f66;
+  --colour-info: #14866d;
+}
+
+/* Achromatopsia - a monochrome palette with strong lightness differences. */
+[data-colour-vision='achromatopsia'] {
+  --colour-primary: #303030;
+  --colour-link: #111111;
+  --colour-focus: #737373;
+  --colour-success: #4a4a4a;
+  --colour-warning: #707070;
+  --colour-danger: #171717;
+  --colour-info: #595959;
+}
+
+/* Preserve light text contrast for monochrome controls in dark mode. */
+[data-theme='dark'][data-colour-vision='achromatopsia'] {
+  --colour-primary: #e5e5e5;
+  --colour-primary-contrast: #111111;
+  --colour-link: #ffffff;
+  --colour-focus: #bdbdbd;
+  --colour-success: #d4d4d4;
+  --colour-warning: #a3a3a3;
+  --colour-danger: #ffffff;
+  --colour-info: #c4c4c4;
+}
+
+/* ---------------------------------
+          GLOBAL APPLICATION
+--------------------------------- */
+
+body {
+  background: var(--page-background);
+  color: var(--colour-text);
+  line-height: var(--density-line-height);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+::selection {
+  background: var(--colour-primary);
+  color: var(--colour-primary-contrast);
+}
+
+a {
+  color: var(--colour-link);
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline-color: var(--colour-focus);
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.site-header,
+.mobile-header {
+  color: var(--colour-text);
+}
+
+.site-header .nav-link,
+.mobile-header .btn {
+  color: var(--colour-text-muted);
+}
+
+.content-area {
+  min-height: calc(100vh - 170px);
+}
+
+.card-highlight {
+  border: none;
+}
+
+.hero {
+  border-left: 4px solid var(--colour-primary);
+}
+
+/* Shared framing for the interactive component previews. */
+.component-demo {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--colour-border);
+}
+
+.component-demo > h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 730;
+}
+
+.component-demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .content-area {
+    min-height: auto;
+  }
+}

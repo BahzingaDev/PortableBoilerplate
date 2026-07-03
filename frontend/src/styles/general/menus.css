@@ -1,0 +1,28 @@
+/* ---------------------------------
+        ACTION / CONTEXT MENUS
+--------------------------------- */
+
+.action-menu { position: relative; display: inline-flex; }
+.menu-surface { z-index: 1550; width: 13rem; margin: 0; padding: 0.35rem; border: 1px solid var(--colour-border); border-radius: 0.65rem; background: var(--colour-surface); box-shadow: 0 14px 38px rgb(2 6 23 / 30%); color: var(--colour-text); list-style: none; animation: menu-in 120ms ease-out both; }
+.action-menu-surface { position: absolute; top: calc(100% + 0.4rem); }
+.action-menu-start { left: 0; }
+.action-menu-end { right: 0; }
+.menu-surface li.has-separator { margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px solid var(--colour-border); }
+.menu-item { display: grid; width: 100%; min-height: 2.35rem; grid-template-columns: 1.15rem minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; padding: 0.45rem 0.55rem; border: 0; border-radius: 0.4rem; background: transparent; color: var(--colour-text); font: inherit; font-size: 0.8rem; text-align: left; text-decoration: none; cursor: pointer; }
+.menu-item:hover,
+.menu-item:focus { background: var(--colour-surface-raised); color: var(--colour-primary); outline: none; }
+.menu-item:disabled { cursor: not-allowed; opacity: 0.45; }
+.menu-item.is-danger { color: var(--colour-danger); }
+.menu-item-icon { display: grid; width: 1rem; height: 1rem; place-items: center; }
+.menu-item kbd { padding: 0.12rem 0.3rem; border: 1px solid var(--colour-border); border-radius: 0.25rem; background: var(--colour-surface-raised); color: var(--colour-text-muted); font: inherit; font-size: 0.62rem; }
+.context-menu-surface { position: fixed; }
+.context-menu-dismiss { position: fixed; inset: 0; z-index: 1549; border: 0; background: transparent; cursor: default; }
+.context-menu-target:focus-visible { outline: 3px solid color-mix(in srgb, var(--colour-focus) 35%, transparent); outline-offset: 3px; }
+.menu-demo-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; }
+.context-menu-demo-target { display: grid; min-height: 6rem; min-width: min(100%, 22rem); padding: 1rem; border: 1px dashed var(--colour-border); border-radius: 0.65rem; background: var(--colour-surface); color: var(--colour-text-muted); font-size: 0.82rem; place-items: center; }
+
+@keyframes menu-in { from { opacity: 0; transform: translateY(-0.25rem) scale(0.98); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-surface { animation: none; }
+}

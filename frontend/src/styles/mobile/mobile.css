@@ -1,0 +1,29 @@
+.mobile-layout {
+  padding-top: 1rem;
+}
+
+.mobile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mobile-header .btn {
+  border-color: rgba(0,0,0,.12);
+}
+
+.page-home .hero {
+  padding: 1.5rem;
+}
+
+.page-home .hero h1 {
+  font-size: 2rem;
+}
+
+.page-home .row {
+  margin: 0 -0.5rem;
+}
+
+.page-home .row > div {
+  padding: 0 0.5rem;
+}

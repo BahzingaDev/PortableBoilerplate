@@ -1,0 +1,273 @@
+/* ---------------------------------
+               GRADIENTS
+--------------------------------- */
+
+/* Blue depth - radial from bottom left */
+.gradient-01 {
+  background-image: radial-gradient(
+    at bottom left,
+    #163e64 0%,
+    #4e95d9 50%,
+    #a6caec 100%
+  );
+}
+
+/* Midnight violet - linear from bottom left */
+.gradient-02 {
+  background-image: linear-gradient(
+    to top right,
+    #17153b 0%,
+    #433d8b 52%,
+    #c8acd6 100%
+  );
+}
+
+/* Ocean glass - radial from top right */
+.gradient-03 {
+  background-image: radial-gradient(
+    at top right,
+    #d9f7f5 0%,
+    #66c7c4 48%,
+    #176b87 100%
+  );
+}
+
+/* Sunset coral - linear from left */
+.gradient-04 {
+  background-image: linear-gradient(
+    to right,
+    #ff6b6b 0%,
+    #ff9f68 50%,
+    #ffd93d 100%
+  );
+}
+
+/* Aurora - radial from bottom */
+.gradient-05 {
+  background-image: radial-gradient(
+    at bottom,
+    #b8f2e6 0%,
+    #5e60ce 52%,
+    #251351 100%
+  );
+}
+
+/* Rose dusk - linear from top left */
+.gradient-06 {
+  background-image: linear-gradient(
+    to bottom right,
+    #4a1942 0%,
+    #b2456e 52%,
+    #f4b8c4 100%
+  );
+}
+
+/* Emerald mist - radial from top left */
+.gradient-07 {
+  background-image: radial-gradient(
+    at top left,
+    #d8f3dc 0%,
+    #52b788 48%,
+    #1b4332 100%
+  );
+}
+
+/* Electric sky - linear from bottom */
+.gradient-08 {
+  background-image: linear-gradient(
+    to top,
+    #312e81 0%,
+    #6366f1 48%,
+    #a5f3fc 100%
+  );
+}
+
+/* Ember - radial from bottom right */
+.gradient-09 {
+  background-image: radial-gradient(
+    at bottom right,
+    #ffe0b2 0%,
+    #f97316 48%,
+    #7f1d1d 100%
+  );
+}
+
+/* Arctic bloom - linear from right */
+.gradient-10 {
+  background-image: linear-gradient(
+    to left,
+    #e0f2fe 0%,
+    #7dd3fc 45%,
+    #8b5cf6 100%
+  );
+}
+
+/* Golden hour - radial from top */
+.gradient-11 {
+  background-image: radial-gradient(
+    at top,
+    #fff1b8 0%,
+    #f59e0b 48%,
+    #9a3412 100%
+  );
+}
+
+/* Deep space - linear from top right */
+.gradient-12 {
+  background-image: linear-gradient(
+    to bottom left,
+    #020617 0%,
+    #312e81 52%,
+    #db2777 100%
+  );
+}
+
+/* Apply alongside any gradient class to fill text. */
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Additional colour arrangements                                             */
+/* -------------------------------------------------------------------------- */
+
+/* Conic sweep - colours rotate around the centre point. */
+.colour-conic-sweep {
+  background-image: conic-gradient(
+    from 210deg at 50% 50%,
+    #163e64 0deg,
+    #4e95d9 120deg,
+    #a6caec 240deg,
+    #163e64 360deg
+  );
+}
+
+/* Diagonal split - two solid colours meet at a crisp diagonal edge. */
+.colour-diagonal-split {
+  background-image: linear-gradient(
+    135deg,
+    #163e64 0%,
+    #163e64 50%,
+    #a6caec 50%,
+    #a6caec 100%
+  );
+}
+
+/* Colour bands - evenly spaced horizontal blocks with hard stops. */
+.colour-horizontal-bands {
+  background-image: linear-gradient(
+    to bottom,
+    #163e64 0%,
+    #163e64 33.333%,
+    #4e95d9 33.333%,
+    #4e95d9 66.666%,
+    #a6caec 66.666%,
+    #a6caec 100%
+  );
+}
+
+/* Pinstripes - a compact repeating diagonal pattern. */
+.colour-pinstripes {
+  background-image: repeating-linear-gradient(
+    135deg,
+    #163e64 0,
+    #163e64 10px,
+    #4e95d9 10px,
+    #4e95d9 20px
+  );
+}
+
+/* Checkerboard - crossing horizontal and vertical hard-stop gradients. */
+.colour-checkerboard {
+  background-color: #a6caec;
+  background-image:
+    linear-gradient(45deg, #163e64 25%, transparent 25%),
+    linear-gradient(-45deg, #163e64 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #4e95d9 75%),
+    linear-gradient(-45deg, transparent 75%, #4e95d9 75%);
+  background-position:
+    0 0,
+    0 16px,
+    16px -16px,
+    -16px 0;
+  background-size: 32px 32px;
+}
+
+/* Mesh blend - overlapping radial gradients create a soft multi-point field. */
+.colour-mesh-blend {
+  background-color: #163e64;
+  background-image:
+    radial-gradient(at 15% 20%, #a6caec 0%, transparent 42%),
+    radial-gradient(at 85% 15%, #8b5cf6 0%, transparent 38%),
+    radial-gradient(at 75% 85%, #4e95d9 0%, transparent 44%),
+    radial-gradient(at 20% 80%, #22c55e 0%, transparent 36%);
+}
+
+/* Spotlight - a bright focal point fades into a dark base colour. */
+.colour-spotlight {
+  background-color: #0f2740;
+  background-image: radial-gradient(
+    circle at 50% 35%,
+    #d9edff 0%,
+    #4e95d9 22%,
+    #163e64 58%,
+    #0f2740 100%
+  );
+}
+
+/* Layered glow - two translucent colour blooms sit over a deep base. */
+.colour-layered-glow {
+  background-color: #111827;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgb(78 149 217 / 85%) 0%, transparent 42%),
+    radial-gradient(circle at 80% 75%, rgb(219 39 119 / 72%) 0%, transparent 45%);
+}
+
+/* ---------------------------------
+       SEMANTIC COLOUR UTILITIES
+--------------------------------- */
+
+/* These utilities respond to theme and colour-vision modes in global.css. */
+.colour-text-default {
+  color: var(--colour-text);
+}
+
+.colour-text-muted {
+  color: var(--colour-text-muted);
+}
+
+.colour-text-primary {
+  color: var(--colour-primary);
+}
+
+.colour-text-success {
+  color: var(--colour-success);
+}
+
+.colour-text-warning {
+  color: var(--colour-warning);
+}
+
+.colour-text-danger {
+  color: var(--colour-danger);
+}
+
+.colour-surface {
+  background-color: var(--colour-surface);
+  color: var(--colour-text);
+}
+
+.colour-surface-raised {
+  background-color: var(--colour-surface-raised);
+  color: var(--colour-text);
+}
+
+.colour-border {
+  border-color: var(--colour-border) !important;
+}
+
+/* ---------------------------------
+            PRESET COLOURS
+--------------------------------- */

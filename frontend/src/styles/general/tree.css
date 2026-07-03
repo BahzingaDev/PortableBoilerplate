@@ -1,0 +1,13 @@
+/* Hierarchical tree navigation with selection and checkbox support. */
+.tree-view { max-width: 34rem; padding: 0.55rem; border: 1px solid var(--colour-border); border-radius: var(--density-radius); background: var(--colour-surface); }
+.tree-view ul { margin: 0; padding: 0; list-style: none; }
+.tree-row { display: flex; align-items: center; min-height: 2.25rem; padding-left: calc((var(--tree-level) - 1) * 1.15rem); border-radius: 0.4rem; }
+.tree-row:hover { background: var(--colour-surface-raised); }
+.tree-row.is-selected { background: color-mix(in srgb, var(--colour-primary) 18%, transparent); color: var(--colour-primary); }
+.tree-row.is-disabled { opacity: 0.5; }
+.tree-toggle, .tree-spacer { display: grid; width: 1.75rem; min-height: 1.75rem; flex: 0 0 auto; border: 0; background: transparent; color: var(--colour-text-muted); place-items: center; }
+.tree-toggle { cursor: pointer; }
+.tree-label { display: flex; min-width: 0; flex: 1; align-items: center; gap: 0.45rem; min-height: 2rem; padding: 0.25rem 0.4rem; border: 0; background: transparent; color: inherit; font: inherit; font-size: 0.82rem; text-align: left; cursor: pointer; }
+.tree-icon { display: grid; width: 1rem; color: var(--colour-primary); place-items: center; }
+.tree-meta { margin-left: auto; color: var(--colour-text-muted); font-size: 0.65rem; }
+.tree-row input { min-height: auto; accent-color: var(--colour-primary); }

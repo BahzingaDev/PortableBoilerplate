@@ -1,0 +1,49 @@
+/* ---------------------------------
+           PROGRESS / METERS
+--------------------------------- */
+
+.progress-field,
+.meter { --progress-colour: var(--colour-primary); display: grid; gap: 0.4rem; }
+.progress-success,
+.meter-success { --progress-colour: var(--colour-success); }
+.progress-warning,
+.meter-warning { --progress-colour: var(--colour-warning); }
+.progress-danger,
+.meter-danger { --progress-colour: var(--colour-danger); }
+.progress-copy,
+.meter-copy { display: flex; justify-content: space-between; gap: 1rem; color: var(--colour-text-muted); font-size: 0.75rem; font-weight: 650; }
+.progress-track,
+.meter-track { position: relative; height: 0.65rem; overflow: hidden; border-radius: 999px; background: var(--colour-surface-raised); box-shadow: inset 0 0 0 1px var(--colour-border); }
+.progress-small .progress-track { height: 0.35rem; }
+.progress-large .progress-track { height: 0.9rem; }
+.progress-fill,
+.meter-fill { display: block; width: var(--progress-percentage, var(--meter-percentage)); height: 100%; border-radius: inherit; background: var(--progress-colour); transition: width 240ms ease; }
+.progress-track.is-indeterminate .progress-fill { width: 35%; animation: progress-indeterminate 1.2s ease-in-out infinite; }
+.meter-track { overflow: visible; }
+.meter-marker { position: absolute; top: -0.15rem; width: 1px; height: calc(100% + 0.3rem); background: color-mix(in srgb, var(--colour-text-muted) 55%, transparent); }
+
+.progress-circle { --progress-colour: var(--colour-primary); --progress-circle-size: 5rem; position: relative; display: grid; width: var(--progress-circle-size); height: var(--progress-circle-size); border-radius: 50%; background: conic-gradient(var(--progress-colour) var(--progress-percentage), var(--colour-surface-raised) 0); color: var(--colour-text); place-items: center; }
+.progress-circle::before { position: absolute; inset: 0.55rem; border-radius: 50%; background: var(--colour-surface); content: ''; }
+.progress-circle > span { position: relative; z-index: 1; font-size: 0.78rem; font-weight: 740; }
+.progress-circle-small { --progress-circle-size: 3.5rem; }
+.progress-circle-large { --progress-circle-size: 7rem; }
+.progress-circle.is-indeterminate { background: conic-gradient(transparent 25%, var(--progress-colour)); animation: progress-spin 900ms linear infinite; }
+.progress-circle.is-indeterminate > span { animation: progress-counter-spin 900ms linear infinite; }
+.progress-demo-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; }
+.progress-circle-demo { display: flex; align-items: center; gap: 1rem; }
+
+@keyframes progress-indeterminate { from { transform: translateX(-110%); } to { transform: translateX(300%); } }
+@keyframes progress-spin { to { transform: rotate(360deg); } }
+@keyframes progress-counter-spin { to { transform: rotate(-360deg); } }
+
+@media (max-width: 40rem) {
+  .progress-demo-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill,
+  .meter-fill { transition: none; }
+  .progress-track.is-indeterminate .progress-fill { animation-duration: 2.4s; }
+  .progress-circle.is-indeterminate,
+  .progress-circle.is-indeterminate > span { animation-duration: 1.8s; }
+}

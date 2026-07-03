@@ -1,0 +1,132 @@
+/* ---------------------------------
+                FORMS
+--------------------------------- */
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field-label {
+  color: var(--colour-text);
+  font-size: 0.925rem;
+  font-weight: 650;
+}
+
+.field-required {
+  color: var(--colour-danger);
+}
+
+.field-control {
+  width: 100%;
+  min-height: var(--density-control-height);
+  padding: var(--density-control-padding-block) var(--density-control-padding-inline);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--density-radius);
+  background: var(--colour-surface);
+  color: var(--colour-text);
+  line-height: 1.35;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.field-control::placeholder {
+  color: var(--colour-text-muted);
+  opacity: 0.75;
+}
+
+.field-control:hover:not(:disabled) {
+  border-color: var(--colour-primary);
+}
+
+.field-control:focus {
+  border-color: var(--colour-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--colour-focus) 28%, transparent);
+  outline: none;
+}
+
+.field-control:disabled,
+.field-control[readonly] {
+  background: var(--colour-surface-raised);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.field-control[aria-invalid='true'] {
+  border-color: var(--colour-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--colour-danger) 18%, transparent);
+}
+
+.field-hint,
+.field-error {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.field-hint {
+  color: var(--colour-text-muted);
+}
+
+.field-error {
+  color: var(--colour-danger);
+  font-weight: 600;
+}
+
+.field-check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  color: var(--colour-text);
+  cursor: pointer;
+}
+
+.field-check input {
+  width: 1.1rem;
+  min-height: 1.1rem;
+  margin-top: 0.15em;
+  accent-color: var(--colour-primary);
+}
+
+/* Native checkbox styled as an accessible on/off switch. */
+.field-switch {
+  width: 2.75rem;
+  height: 1.5rem;
+  min-height: 1.5rem;
+  margin: 0;
+  border: 1px solid var(--colour-border);
+  border-radius: 999px;
+  appearance: none;
+  background: var(--colour-surface-raised);
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.field-switch::before {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.125rem;
+  border-radius: 50%;
+  background: var(--colour-text-muted);
+  content: '';
+  transition: transform 160ms ease;
+}
+
+.field-switch:checked {
+  border-color: var(--colour-primary);
+  background: var(--colour-primary);
+}
+
+.field-switch:checked::before {
+  background: var(--colour-primary-contrast);
+  transform: translateX(1.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field-control,
+  .field-switch,
+  .field-switch::before {
+    transition: none;
+  }
+}

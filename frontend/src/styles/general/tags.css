@@ -1,0 +1,21 @@
+/* ---------------------------------
+          TAGS / TOKEN INPUT
+--------------------------------- */
+
+.tag { --tag-colour: var(--colour-text-muted); display: inline-flex; min-height: 1.65rem; align-items: center; gap: 0.3rem; padding: 0.25rem 0.55rem; border: 1px solid color-mix(in srgb, var(--tag-colour) 35%, var(--colour-border)); border-radius: 999px; background: color-mix(in srgb, var(--tag-colour) 11%, var(--colour-surface)); color: var(--tag-colour); font-size: 0.72rem; font-weight: 680; line-height: 1; }
+.tag-primary { --tag-colour: var(--colour-primary); }
+.tag-success { --tag-colour: var(--colour-success); }
+.tag-warning { --tag-colour: var(--colour-warning); }
+.tag-danger { --tag-colour: var(--colour-danger); }
+.tag-info { --tag-colour: var(--colour-info); }
+.tag-icon { display: grid; width: 0.9rem; height: 0.9rem; place-items: center; }
+.tag > button { display: grid; width: 1rem; min-width: 1rem; min-height: 1rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: currentColor; font: inherit; font-size: 0.9rem; cursor: pointer; place-items: center; }
+.tag > button:hover { background: color-mix(in srgb, var(--tag-colour) 18%, transparent); }
+.tag-demo-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+.token-field { display: grid; gap: 0.4rem; }
+.token-input { display: flex; min-height: var(--density-control-height); flex-wrap: wrap; align-items: center; gap: 0.35rem; padding: 0.4rem 0.5rem; border: 1px solid var(--colour-border); border-radius: var(--density-radius); background: var(--colour-surface); cursor: text; }
+.token-input:focus-within { border-color: var(--colour-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--colour-focus) 25%, transparent); }
+.token-input.is-invalid { border-color: var(--colour-danger); }
+.token-input.is-disabled { opacity: 0.55; cursor: not-allowed; }
+.token-input > input { min-width: 8rem; min-height: 1.75rem; flex: 1; padding: 0.15rem 0.25rem; border: 0; background: transparent; color: var(--colour-text); font: inherit; font-size: 0.84rem; outline: none; }
+.token-field-footer { display: flex; justify-content: space-between; gap: 0.75rem; color: var(--colour-text-muted); font-size: 0.7rem; }

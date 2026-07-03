@@ -1,0 +1,36 @@
+/* ---------------------------------
+         DRAWERS / BOTTOM SHEETS
+--------------------------------- */
+
+.drawer-layer { position: fixed; inset: 0; z-index: 1750; display: flex; background: rgb(2 6 23 / 66%); animation: drawer-backdrop-in 160ms ease-out both; }
+.drawer-layer-left { justify-content: flex-start; }
+.drawer-layer-right { justify-content: flex-end; }
+.drawer-layer-bottom { align-items: flex-end; }
+.drawer-panel { display: flex; max-width: 100%; max-height: 100dvh; flex-direction: column; border: 1px solid var(--colour-border); background: var(--colour-surface); box-shadow: 0 0 52px rgb(0 0 0 / 38%); color: var(--colour-text); }
+.drawer-left,
+.drawer-right { width: min(28rem, calc(100vw - 2rem)); height: 100dvh; }
+.drawer-left { border-radius: 0 1rem 1rem 0; animation: drawer-left-in 220ms ease-out both; }
+.drawer-right { border-radius: 1rem 0 0 1rem; animation: drawer-right-in 220ms ease-out both; }
+.drawer-bottom { width: 100%; max-height: min(80dvh, 38rem); border-radius: 1rem 1rem 0 0; animation: drawer-bottom-in 220ms ease-out both; }
+.drawer-small.drawer-left,
+.drawer-small.drawer-right { width: min(22rem, calc(100vw - 2rem)); }
+.drawer-large.drawer-left,
+.drawer-large.drawer-right { width: min(42rem, calc(100vw - 2rem)); }
+.drawer-handle { width: 3rem; height: 0.3rem; margin: 0.55rem auto 0; border-radius: 999px; background: var(--colour-border); }
+.drawer-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1rem 1.1rem; border-bottom: 1px solid var(--colour-border); }
+.drawer-header h2 { margin: 0; font-size: 1.05rem; font-weight: 740; }
+.drawer-header p { margin: 0.3rem 0 0; color: var(--colour-text-muted); font-size: 0.78rem; }
+.drawer-close { display: grid; width: 2.25rem; min-width: 2.25rem; min-height: 2.25rem; padding: 0; border: 0; border-radius: 0.5rem; background: transparent; color: var(--colour-text-muted); font-size: 1.2rem; cursor: pointer; place-items: center; }
+.drawer-close:hover { background: var(--colour-surface-raised); color: var(--colour-text); }
+.drawer-body { min-height: 0; flex: 1; padding: 1.1rem; overflow-y: auto; }
+.drawer-footer { padding: 0.9rem 1.1rem max(0.9rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--colour-border); background: var(--colour-surface-raised); }
+
+@keyframes drawer-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drawer-left-in { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes drawer-right-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes drawer-bottom-in { from { transform: translateY(100%); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-layer,
+  .drawer-panel { animation: none; }
+}

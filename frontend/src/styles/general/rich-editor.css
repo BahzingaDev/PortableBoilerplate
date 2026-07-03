@@ -1,0 +1,37 @@
+/* ---------------------------------
+           RICH TEXT EDITOR
+--------------------------------- */
+
+.rich-editor { --editor-min-height: 14rem; display: grid; gap: 0.4rem; }
+.rich-editor-shell { overflow: hidden; border: 1px solid var(--colour-border); border-radius: 0.8rem; background: var(--colour-surface); }
+.rich-editor:focus-within .rich-editor-shell { border-color: var(--colour-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--colour-focus) 24%, transparent); }
+.rich-editor.is-disabled { opacity: 0.6; }
+.rich-editor-toolbar { display: flex; min-height: 3rem; flex-wrap: wrap; align-items: center; gap: 0.35rem; padding: 0.45rem; border-bottom: 1px solid var(--colour-border); background: var(--colour-surface-raised); }
+.rich-editor-toolbar-group { display: inline-flex; gap: 0.15rem; padding-left: 0.35rem; border-left: 1px solid var(--colour-border); }
+.rich-editor-toolbar button,
+.rich-editor-toolbar select,
+.rich-editor-colour { display: inline-flex; min-height: 2rem; align-items: center; justify-content: center; padding: 0.35rem 0.5rem; border: 1px solid transparent; border-radius: 0.4rem; background: transparent; color: var(--colour-text); font: inherit; font-size: 0.72rem; cursor: pointer; }
+.rich-editor-toolbar button:hover:not(:disabled),
+.rich-editor-toolbar select:hover:not(:disabled),
+.rich-editor-colour:hover { border-color: var(--colour-border); background: var(--colour-surface); color: var(--colour-primary); }
+.rich-editor-toolbar button:disabled,
+.rich-editor-toolbar select:disabled { cursor: not-allowed; opacity: 0.45; }
+.rich-editor-toolbar select { border-color: var(--colour-border); background: var(--colour-surface); }
+.rich-editor-colour { position: relative; gap: 0.15rem; font-weight: 750; text-decoration: underline; text-decoration-color: #4e95d9; text-decoration-thickness: 3px; }
+.rich-editor-colour input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.rich-editor-history { margin-left: auto; }
+.rich-editor-content { min-height: var(--editor-min-height); padding: 1rem 1.1rem; color: var(--colour-text); line-height: 1.6; outline: none; overflow-wrap: anywhere; }
+.rich-editor-content:empty::before { color: var(--colour-text-muted); content: attr(data-placeholder); pointer-events: none; }
+.rich-editor-content h1 { font-size: 2rem; line-height: 1.15; }
+.rich-editor-content h2 { font-size: 1.5rem; line-height: 1.2; }
+.rich-editor-content h3 { font-size: 1.2rem; line-height: 1.25; }
+.rich-editor-content :where(h1, h2, h3, p, ul, ol, blockquote, pre) { margin-top: 0; margin-bottom: 0.85rem; }
+.rich-editor-content blockquote { padding: 0.5rem 0 0.5rem 0.9rem; border-left: 3px solid var(--colour-primary); color: var(--colour-text-muted); }
+.rich-editor-content pre { padding: 0.75rem; overflow-x: auto; border: 1px solid #263449; border-radius: 0.5rem; background: #0b1120; color: #dbeafe; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.82rem; white-space: pre-wrap; }
+.rich-editor-content ul,
+.rich-editor-content ol { padding-left: 1.5rem; }
+
+@media (max-width: 40rem) {
+  .rich-editor-history { margin-left: 0; }
+  .rich-editor-toolbar select { width: 100%; }
+}
